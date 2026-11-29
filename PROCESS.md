@@ -6,7 +6,7 @@ We use this file to keep track of what we did, what we tested and where we are i
 
 Phase 1 is finished and it is on the `main` branch. We are working on the final part on the `final-improvements` branch so that main stays the same as what we submitted for phase 1.
 
-Right now we are at step 14 (JWT authentication). We added the JWT classes to CORE and created the Users.APP and Users.API projects. The tokens will be created by Users.API like in the guide. Next we will write the Token and RefreshToken handlers.
+Right now we are at step 14 (JWT authentication). We added the JWT classes to CORE and created the Users.APP and Users.API projects. The tokens will be created by Users.API like in the guide. We also added the CRUD features for Users, Roles and Statuses and the Token and RefreshToken handlers. Next we will add the controllers to Users.API and the JWT settings in Program.cs.
 
 ## Phase 1 (main branch)
 
@@ -30,7 +30,8 @@ Right now we are at step 14 (JWT authentication). We added the JWT classes to CO
   - [x] Added the JwtBearer package and the JWT models and service to CORE
   - [x] Users.APP with User, Role, UserRole and Status, UsersDb and migration v1
   - [x] Created Users.API and registered UsersDb in Program.cs
-  - [ ] Token and RefreshToken handlers
+  - [x] CRUD features for Users, Roles and Statuses
+  - [x] Token and RefreshToken handlers
   - [ ] Users.API with TokensController and JWT and Swagger settings in Program.cs
 - [ ] Step 15: Admin role authorization, one GET action with AllowAnonymous
 - [ ] Step 16: Testing the endpoints with JWT
