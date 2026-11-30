@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MediatR;
+using Microsoft.AspNetCore.Authorization;
 using CORE.Models;
 using Calories.APP.Features.Foods;
 
@@ -10,6 +11,7 @@ namespace Calories.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class FoodsController : ControllerBase
     {
         private readonly ILogger<FoodsController> _logger;
@@ -68,6 +70,7 @@ namespace Calories.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Post(FoodAddRequest request)
         {
             try
@@ -98,6 +101,7 @@ namespace Calories.API.Controllers
         }
 
         [HttpPut]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Put(FoodUpdateRequest request)
         {
             try
@@ -128,6 +132,7 @@ namespace Calories.API.Controllers
         }
 
         [HttpDelete("{id}")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int id)
         {
             try
