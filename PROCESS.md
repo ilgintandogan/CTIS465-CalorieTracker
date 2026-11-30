@@ -6,7 +6,7 @@ We use this file to keep track of what we did, what we tested and where we are i
 
 Phase 1 is finished and it is on the `main` branch. We are working on the final part on the `final-improvements` branch so that main stays the same as what we submitted for phase 1.
 
-Right now we are at step 14 (JWT authentication). We added the JWT classes to CORE and created the Users.APP and Users.API projects. The tokens will be created by Users.API like in the guide. We also added the CRUD features for Users, Roles and Statuses and the Token and RefreshToken handlers. Next we will add the controllers to Users.API and the JWT settings in Program.cs.
+Right now we are at step 14 (JWT authentication). We added the JWT classes to CORE and created the Users.APP and Users.API projects. The tokens will be created by Users.API like in the guide. We also added the CRUD features for Users, Roles and Statuses, the Token and RefreshToken handlers, the controllers in Users.API and the JWT and Swagger settings in Program.cs. Users.API can give tokens now. Next we will add JWT to Calories.API and the Admin authorization to our controllers.
 
 ## Phase 1 (main branch)
 
@@ -26,13 +26,14 @@ Right now we are at step 14 (JWT authentication). We added the JWT classes to CO
 
 ## Final (final-improvements branch)
 
-- [ ] Step 14: JWT authentication with token and refresh token
+- [ ] Step 14: JWT authentication with token and refresh token (Users.API part done, Calories.API is left)
   - [x] Added the JwtBearer package and the JWT models and service to CORE
   - [x] Users.APP with User, Role, UserRole and Status, UsersDb and migration v1
   - [x] Created Users.API and registered UsersDb in Program.cs
   - [x] CRUD features for Users, Roles and Statuses
   - [x] Token and RefreshToken handlers
-  - [ ] Users.API with TokensController and JWT and Swagger settings in Program.cs
+  - [x] Users.API with TokensController and JWT and Swagger settings in Program.cs
+  - [ ] JWT settings in Calories.API with the same security key, issuer and audience
 - [ ] Step 15: Admin role authorization, one GET action with AllowAnonymous
 - [ ] Step 16: Testing the endpoints with JWT
 - [ ] Step 17: Gateway project with Ocelot
@@ -50,7 +51,15 @@ We ran Calories.API and tested everything from Swagger.
 
 ### Final
 
-No tests yet. We will write them here after we finish the JWT part.
+Users.API (we ran it and tested the token part):
+
+1. `GET /api/SeedDb` adds the Admin and User roles and the users admin/admin and user/user.
+2. `POST /api/Token` with admin/admin returns a JWT and a refresh token. With a wrong password it returns 404 "User not found!".
+3. `GET /api/Roles` without a token returns 401. With the admin token it returns the roles. With the user token it returns 403 because only Admin can use it.
+4. `GET /api/Status` works without a token because it has AllowAnonymous.
+5. `POST /api/RefreshToken` with the JWT and refresh token returns a new JWT, and the new JWT also works for `GET /api/Roles`.
+
+At first the admin token was also getting 403. The roles of the user were not loaded in the Token handler, so the role was not inside the token. We added the DbQuery with Include like in the guide and after that it worked.
 
 ## Notes
 
