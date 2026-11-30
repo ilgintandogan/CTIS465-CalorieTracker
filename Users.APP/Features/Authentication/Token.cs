@@ -21,16 +21,24 @@ namespace Users.APP.Features.Authentication
             _jwtAuthService = jwtAuthService;
         }
 
+        protected override IQueryable<User> DbQuery()
+        {
+            return base.DbQuery()
+                .Include(u => u.UserRoles)
+                .ThenInclude(ur => ur.Role);
+        }
+
         public async Task<JwtResponse> Handle(TokenRequest request, CancellationToken cancellationToken)
         {
-            var userEntity = await DbQuery().SingleOrDefaultAsync(
+            var userEntity = await DbSingleAsync(
                 u => u.UserName == request.UserName &&
-                u.Password == request.Password &&
-                u.StatusId == 1, cancellationToken);
+                u.Password == request.Password && u.StatusId == 1,
+                cancellationToken);
             if (userEntity is null)
                 return null;
             userEntity.RefreshToken = _jwtAuthService.GetRefreshToken();
             userEntity.RefreshTokenExpiration = DateTime.Now.AddDays(7);
+            userEntity.IsOnline = true;
             await DbUpdateAsync(userEntity, cancellationToken);
             var expiration = DateTime.Now.AddMinutes(5);
             return _jwtAuthService.GetJwtResponse(userEntity.Id, userEntity.UserName,
