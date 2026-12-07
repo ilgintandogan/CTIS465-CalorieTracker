@@ -13,6 +13,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.APP", "Users.APP\User
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Users.API", "Users.API\Users.API.csproj", "{5690C518-17EC-427F-9F73-3382F231CDE9}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Gateway.API", "Gateway.API\Gateway.API.csproj", "{63514BF8-19C2-4EEC-89C8-F6C50F4DE662}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -42,5 +44,9 @@ Global
 		{5690C518-17EC-427F-9F73-3382F231CDE9}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{5690C518-17EC-427F-9F73-3382F231CDE9}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{5690C518-17EC-427F-9F73-3382F231CDE9}.Release|Any CPU.Build.0 = Release|Any CPU
+		{63514BF8-19C2-4EEC-89C8-F6C50F4DE662}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{63514BF8-19C2-4EEC-89C8-F6C50F4DE662}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{63514BF8-19C2-4EEC-89C8-F6C50F4DE662}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{63514BF8-19C2-4EEC-89C8-F6C50F4DE662}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal
