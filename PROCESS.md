@@ -6,7 +6,7 @@ We use this file to keep track of what we did, what we tested and where we are i
 
 Phase 1 is finished and it is on the `main` branch. We are working on the final part on the `final-improvements` branch so that main stays the same as what we submitted for phase 1.
 
-Steps 14 and 15 are done. Users.API gives the tokens like in the guide and Calories.API checks them with the same security key, issuer and audience. Our controllers have Admin authorization now and the get all action of Categories is open to everyone. Next we will do step 16 (testing with JWT from Swagger) and then the Gateway.
+Steps 14 and 15 are done. Users.API gives the tokens like in the guide and Calories.API checks them with the same security key, issuer and audience. Our controllers have Admin authorization now and the get all action of Categories is open to everyone. We also started step 17 and added the Gateway.API project with Ocelot. The Users.API routes work through the gateway. Next we will add the Calories.API routes to ocelot.json. Step 16 (testing with JWT from Swagger) is still left.
 
 ## Phase 1 (main branch)
 
@@ -40,6 +40,9 @@ Steps 14 and 15 are done. Users.API gives the tokens like in the guide and Calor
   - `GET /api/Categories` has `[AllowAnonymous]`
 - [ ] Step 16: Testing the endpoints with JWT
 - [ ] Step 17: Gateway project with Ocelot
+  - [x] Created Gateway.API, installed Ocelot and changed Program.cs like in the guide
+  - [x] Added ocelot.json with the Users.API routes
+  - [ ] Calories.API routes in ocelot.json
 
 ## Tests
 
@@ -70,6 +73,14 @@ Calories.API (we ran Users.API and Calories.API together and used the tokens fro
 2. `POST /api/Categories` returns 401 without a token and 403 with the user token. With the admin token the category is created.
 3. `DELETE /api/Categories/{id}` returns 403 with the user token and works with the admin token.
 4. A wrong token returns 401.
+
+Gateway.API (we ran Users.API and Gateway.API together with https):
+
+1. `/weatherforecast` through the gateway returns the weather forecast from Users.API, so the gateway works.
+2. `/api/status` works without a token. `/api/status/1` and `/api/roles` return 401 without a token.
+3. With the admin token `/api/roles` and `/api/users/1` work through the gateway.
+
+In the guide the route is `/api/statuses`, but our controller is `StatusController` so the route is `/api/status`. We wrote `/api/status/{id}` in ocelot.json.
 
 ## Notes
 
