@@ -45,6 +45,8 @@ namespace Users.API.Controllers
         {
             try
             {
+                if (!IsOwnAccount(id) && !User.IsInRole("Admin"))
+                    return BadRequest("You are not authorized for this operation!");
                 var response = await _mediator.Send(new UserQueryRequest());
                 var item = await response.SingleOrDefaultAsync(r => r.Id == id);
                 if (item is not null)
@@ -125,6 +127,12 @@ namespace Users.API.Controllers
                 _logger.LogError("UsersDelete Exception: " + exception.Message);
                 return StatusCode(StatusCodes.Status500InternalServerError, new CommandResponse(false, "An exception occured during UsersDelete."));
             }
+        }
+
+        bool IsOwnAccount(int id)
+        {
+            return id.ToString() == (User.Claims.SingleOrDefault(
+                claim => claim.Type == "Id")?.Value ?? string.Empty);
         }
     }
 }

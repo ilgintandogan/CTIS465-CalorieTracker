@@ -9,6 +9,10 @@ builder.Services.AddOcelot();
 
 var app = builder.Build();
 
+app.UseDefaultFiles();
+
+app.UseStaticFiles();
+
 await app.UseOcelot();
 
 app.UseHttpsRedirection();
