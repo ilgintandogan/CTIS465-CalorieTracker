@@ -487,8 +487,5 @@ $RECYCLE.BIN/
 
 # Project specific
 docs/
-*.db
-*.db-shm
-*.db-wal
 # Do not ignore the Calories.APP project folder (matched by *.app above)
 !Calories.APP/

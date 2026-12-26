@@ -63,10 +63,11 @@ All routes below except `SeedDb` can be called through the gateway.
 | GET | `/api/Categories`, `/api/Status` | Everyone |
 | GET | `/api/Foods`, `/api/Meals`, `/api/Users` | Logged in users |
 | GET | `/api/Categories/{id}`, `/api/Foods/{id}`, `/api/Meals/{id}` | Logged in users |
-| GET | `/api/Users/{id}` | Admin, or the user for their own account |
+| GET, DELETE | `/api/Users/{id}` | Admin, or the user for their own account |
+| PUT | `/api/Users` | Admin, or the user for their own account |
 | GET | `/api/Roles`, `/api/Roles/{id}`, `/api/Status/{id}` | Admin |
-| POST, PUT | `/api/{controller}` (id in the body for PUT) | Admin |
-| DELETE | `/api/{controller}/{id}` | Admin |
+| POST, PUT | `/api/{controller}` (id in the body for PUT), except PUT `/api/Users` | Admin |
+| DELETE | `/api/{controller}/{id}`, except `/api/Users/{id}` | Admin |
 | GET | `/api/SeedDb` (directly on each API) | Everyone. Deletes all data and inserts initial data |
 
 The JWT expires after 5 minutes. The web page gets a new one with the refresh token automatically. In Swagger, click Authorize and paste the `jwt` value from the Token response, which already starts with `Bearer`.

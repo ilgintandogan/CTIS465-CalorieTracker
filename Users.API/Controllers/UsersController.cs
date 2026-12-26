@@ -85,11 +85,13 @@ namespace Users.API.Controllers
         }
 
         [HttpPut]
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         public async Task<IActionResult> Put(UserUpdateRequest request)
         {
             try
             {
+                if (!IsOwnAccount(request.Id) && !User.IsInRole("Admin"))
+                    return BadRequest("You are not authorized for this operation!");
                 if (ModelState.IsValid)
                 {
                     var response = await _mediator.Send(request);
@@ -109,11 +111,13 @@ namespace Users.API.Controllers
         }
 
         [HttpDelete("{id}")]
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         public async Task<IActionResult> Delete(int id)
         {
             try
             {
+                if (!IsOwnAccount(id) && !User.IsInRole("Admin"))
+                    return BadRequest("You are not authorized for this operation!");
                 var response = await _mediator.Send(new UserRemoveRequest() { Id = id });
                 if (response.IsSuccessful)
                 {
